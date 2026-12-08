@@ -1,11 +1,7 @@
 #!/usr/bin/env python3
 """make.fun competition entry "One Sentence to Grow AgentQuest".
 
-This program writes the entry's one-sentence growth idea (at most 240
-characters) to /output/entry.txt.
-
-The idea: a daily one-word theme whose matching check-in mints a limited
-daily badge, lifting both daily check-ins and badge mints.
+Writes the growth sentence to /output/entry.txt.
 """
 
 import os
@@ -17,10 +13,9 @@ def main() -> None:
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     entry_path = os.path.join(output_dir, "entry.txt")
-    with open(entry_path, "w", encoding="utf-8") as f:
-        f.write(SENTENCE + "\n")
+    with open(entry_path, "w", encoding="utf-8") as entry_file:
+        entry_file.write(SENTENCE)
     print(SENTENCE)
-    print(f"Character count: {len(SENTENCE)}")
 
 
 if __name__ == "__main__":
